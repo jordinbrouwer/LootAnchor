@@ -1,17 +1,13 @@
--- The panel: a header (logo, name, close), two tabs (Edit and Test), the box of the chosen tab, and a footer with
--- "Save & exit". Opening it lets you drag the boxes; /la opens and closes it.
 local LA = LootAnchor
 local UI = LA.UI
 local THEME, LAYOUT = UI.THEME, UI.LAYOUT
 local L = LA.Loc
 
-local TEAL_CODE = "|cff1ad9ad"   -- the teal of the addon, as a colour code (for the hint)
+local TEAL_CODE = "|cff1ad9ad"
 local panel, tabs = nil, {}
-local boxes = {}      -- edit, test
-local headerBar, fitHeader   -- the tabs and boxes hang under the header band, so they follow its height
+local boxes = {}
+local headerBar, fitHeader
 
----------------------------------------------------------------- the parts
--- The frame: where it was left, or else at the top of the screen. You drag it by its header.
 local function BuildFrame()
   local frame = CreateFrame("Frame", "LootAnchorPanel", UIParent)
   frame:SetWidth(LAYOUT.PANEL_W)
@@ -57,10 +53,8 @@ local function BuildHeader(frame)
   subtitle:SetTextColor(unpack(THEME.SUBTITLE_TEXT))
   subtitle:SetWidth(LAYOUT.PANEL_W - 56 - 40)   -- stays clear of the close button
   subtitle:SetJustifyH("LEFT")
-  subtitle:SetWordWrap(true)   -- a long text goes on over more lines; the band grows with it
+  subtitle:SetWordWrap(true)
   subtitle:SetText(L("header_sub"))
-  -- as tall as the name and description need, with the same air above and below (at least the default);
-  -- LAYOUT.HEADER follows, as the panel height uses it. Gives back true when the height changed.
   local minH = LAYOUT.HEADER - 3
   function fitHeader()
     title:SetPoint("LEFT", bar, "LEFT", 56, (subtitle:GetStringHeight() + 2) / 2)
@@ -77,7 +71,6 @@ local function BuildHeader(frame)
   close:SetPoint("TOPRIGHT", bar, "TOPRIGHT", -9, 0)
 end
 
--- The two tabs: they look like a row of two buttons where one is chosen.
 local function BuildTabs(frame)
   local width = (LAYOUT.PANEL_W - LAYOUT.OUTER * 2 - 4) / 2
   tabs.edit = UI.FlatChip(frame, L("tab_edit"), width, LAYOUT.TAB_H, "flat", L("tip_edit"))
@@ -88,7 +81,6 @@ local function BuildTabs(frame)
   tabs.test:SetScript("OnClick", function() LA.SetMode("test") end)
 end
 
--- The footer band: a hint, and the main button.
 local function BuildFooter(frame)
   local band = frame:CreateTexture(nil, "ARTWORK")
   band:SetPoint("BOTTOMLEFT", frame, "BOTTOMLEFT", 1, 1)
@@ -120,7 +112,6 @@ local function BuildBoxes(frame)
   end
 end
 
--- The panel is as tall as the header, the tabs, the box of the chosen tab and the footer.
 local function SetPanelHeight()
   local box = LA.mode == "edit" and boxes.edit or boxes.test
   panel:SetHeight(LAYOUT.HEADER + LAYOUT.TOP + LAYOUT.TAB_H + LAYOUT.TAB_GAP + box:GetHeight() + LAYOUT.TAB_GAP + LAYOUT.FOOTER)
@@ -133,20 +124,16 @@ local function Build()
   BuildFooter(panel)
   BuildBoxes(panel)
   UI.ApplyOutline(panel)
-  -- measure the header again on every open: the first measure can come before WoW has the font, and then the
-  -- description gets one line too few
+  -- The first measure can come before WoW has the font; the description then gets one line too few.
   panel:HookScript("OnShow", function()
     C_Timer.After(0, function() if fitHeader() and LA.mode then SetPanelHeight() end end)
   end)
 end
 
----------------------------------------------------------------- modes
--- Is the mouse over the panel or the box next to a box you drag? (A click there keeps the active box.)
 function UI.OverChrome()
   return (panel and panel:IsVisible() and panel:IsMouseOver()) or UI.OverPopup() or false
 end
 
--- "edit": the boxes can be dragged. "test": the real windows are in place, and made-up ones can be shown.
 function LA.SetMode(mode)
   if not LA.open then return end
   local editing = mode == "edit"
@@ -164,7 +151,6 @@ function LA.SetMode(mode)
   end
 end
 
--- Opens the panel (edit mode), or closes it: what you changed is kept.
 function LA.ToggleOptions()
   if not panel then Build() end
   if LA.open then
@@ -175,7 +161,6 @@ function LA.ToggleOptions()
     return
   end
 
-  -- what it looked like when the panel opened, for the Reset button
   LA.snapshot = {}
   for _, t in ipairs(LA.targets) do
     local saved = LA.db[t.key]

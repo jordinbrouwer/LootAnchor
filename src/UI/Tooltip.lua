@@ -1,5 +1,3 @@
--- Our own tooltip: a dark box with a teal edge, a teal title and white text.
--- UI.Tip.Show(owner, anchor, title, paragraph, ...)  anchor "BOTTOM", "RIGHT" or "LEFT";  UI.Tip.Hide(owner)
 local LA = LootAnchor
 local UI = LA.UI
 local THEME = UI.THEME

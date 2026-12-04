@@ -23,6 +23,6 @@ UI/Handles.lua
 UI/OptionsPopup.lua
 UI/EditBox.lua
 UI/TestBox.lua
-UI/Panel.lua
+UI/Window.lua
 UI/SettingsPage.lua
 Core/Command.lua

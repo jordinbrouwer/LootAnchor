@@ -1,10 +1,7 @@
--- The test windows: made-up loot roll, "You received" and achievement cards, stacked like the real ones.
--- (The buttons are in UI/TestBox.lua.)
 local LA = LootAnchor
 
 local MAX_CARDS = 4
 
--- How long test windows stay: seconds (0: until clicked), and the locale keys of the short and long name.
 LA.DURATIONS = {
   { 5, "duration_5_short", "duration_5" },
   { 10, "duration_10_short", "duration_10" },
@@ -12,7 +9,6 @@ LA.DURATIONS = {
   { 0, "duration_hold_short", "duration_hold" },
 }
 
--- How many seconds a test window stays.
 function LA.TestSeconds()
   local value = LA.db.testDuration
   if value == nil then return 10 end

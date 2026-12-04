@@ -1,4 +1,3 @@
--- The box "Move the boxes" in the panel (edit mode): what to do, and the buttons Reset and Defaults.
 local LA = LootAnchor
 local UI = LA.UI
 local THEME, LAYOUT = UI.THEME, UI.LAYOUT
@@ -6,7 +5,6 @@ local L = LA.Loc
 
 local HINT_COLOR = THEME.MUTED
 
--- Builds the box into `parent`. Gives back the box; its height is set.
 function UI.BuildEditBox(parent)
   local box = UI.CreateBox(parent, L("box_edit"))
   local hint = box:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")

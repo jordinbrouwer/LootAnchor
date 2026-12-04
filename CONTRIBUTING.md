@@ -40,7 +40,7 @@ src/
     OptionsPopup.lua    the small box next to the selected box: grow up / down, X and Y
     EditBox.lua         the "Move the boxes" box (Reset, Defaults)
     TestBox.lua         the "Try them out" box (test buttons, duration, Clear)
-    Panel.lua           the LootAnchor window: header, tabs, boxes, footer; opening and closing (LootAnchor.ToggleOptions)
+    Window.lua          the LootAnchor window: header, tabs, boxes, footer; opening and closing (LootAnchor.ToggleOptions)
     SettingsPage.lua    the page under Settings > AddOns
 ```
 

@@ -1,4 +1,3 @@
--- The game's settings page: the icon, the description and a button that opens the panel.
 local LA = LootAnchor
 local UI = LA.UI
 local THEME = UI.THEME

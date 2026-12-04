@@ -1,5 +1,3 @@
--- The boxes you drag: one for each window we move. Drag a box, or click it and use the arrow keys; it snaps to the
--- middle and edges of the screen and to the other box. Also the dark layer with the guide lines.
 local LA = LootAnchor
 local UI = LA.UI
 local THEME = UI.THEME
@@ -9,7 +7,6 @@ local W, H, targets = LA.W, LA.H, LA.targets
 local overlay, guideV, guideH
 local topLevel = 10
 
----------------------------------------------------------------- the active box
 local function RefreshBoxes()
   for _, t in ipairs(targets) do
     if t.handle then
@@ -28,7 +25,6 @@ local function SetActive(t)
   end
 end
 
----------------------------------------------------------------- snapping
 local function ShowGuides(snapX, snapY)
   guideV:SetAlpha(snapX and 0.95 or 0.18)
   guideH:SetAlpha(snapY and 0.95 or 0.18)
@@ -43,7 +39,6 @@ local function Nearest(value, list)
   return best
 end
 
--- Where a box lands: the middle and edges of the screen, the sides of the other box, or else a grid.
 local function Snap(t, left, bottom)
   local sw, sh = UIParent:GetWidth(), UIParent:GetHeight()
   local cx, cy = sw / 2 - W / 2, sh / 2 - H / 2
@@ -63,7 +58,6 @@ local function Snap(t, left, bottom)
   return math.max(0, math.min(sw - W, x)), math.max(0, math.min(sh - H, y)), onX, onY
 end
 
----------------------------------------------------------------- moving
 local function PositionHandle(t)
   local h = t.handle or UI.MakeHandle(t)
   local f, pos = t.get(), LA.db[t.key]
@@ -95,12 +89,10 @@ local function Move(t, x, y)
   PositionHandle(t)
 end
 
--- The active box goes to (x, y), the numbers of the X and Y fields.
 function LA.SetPosition(x, y)
   if LA.active and LA.active.handle then Move(LA.active, x, y) end
 end
 
--- The active box moves by (dx, dy) screen pixels.
 function LA.Nudge(dx, dy)
   local t = LA.active
   local h = t and t.handle
@@ -109,8 +101,6 @@ function LA.Nudge(dx, dy)
   Move(t, h:GetLeft() + dx * px, h:GetBottom() + dy * px)
 end
 
----------------------------------------------------------------- one box
--- The arrow buttons round the active box: they repeat while you hold them.
 local function Repeat(button, dx, dy)
   local since = 0
   local function Stop(self) self:SetScript("OnUpdate", nil) end
@@ -222,7 +212,6 @@ function UI.MakeHandle(t)
   return h
 end
 
----------------------------------------------------------------- the arrow keys
 local ARROWS = { UP = { 0, 1 }, DOWN = { 0, -1 }, LEFT = { -1, 0 }, RIGHT = { 1, 0 } }
 local keys = CreateFrame("Frame", nil, UIParent)
 keys:Hide()
@@ -254,7 +243,6 @@ keys:SetScript("OnEvent", function(_, event)
   if not fighting then Propagate(true) end
 end)
 
--- A click outside the boxes and the panel makes no box active.
 local function MouseOver(frame)
   return frame and frame:IsVisible() and frame:IsMouseOver()
 end
@@ -280,7 +268,6 @@ keys:SetScript("OnUpdate", function()
   wasDown = down
 end)
 
----------------------------------------------------------------- the layer over the screen
 local function BuildOverlay()
   overlay = CreateFrame("Frame", nil, UIParent)
   overlay:SetAllPoints(UIParent)
@@ -302,7 +289,6 @@ local function BuildOverlay()
   ShowGuides(false, false)
 end
 
--- Edit mode on or off: the layer, the boxes and the arrow keys.
 function UI.SetEditing(editing)
   if not overlay then BuildOverlay() end
   LA.unlocked, LA.active = editing, nil

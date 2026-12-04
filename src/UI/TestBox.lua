@@ -1,4 +1,3 @@
--- The box "Try them out" (test mode): buttons for made-up windows, how long they stay, and Clear.
 local LA = LootAnchor
 local UI = LA.UI
 local THEME, LAYOUT = UI.THEME, UI.LAYOUT
@@ -6,7 +5,6 @@ local L = LA.Loc
 
 local DURATION_W, CLEAR_W = 58, 40
 
--- The short name of the chosen duration, for the button.
 local function ShortName()
   for _, entry in ipairs(LA.DURATIONS) do
     if entry[1] == LA.TestSeconds() then return L(entry[2]) end
@@ -14,7 +12,6 @@ local function ShortName()
   return ""
 end
 
--- Builds the box into `parent`. Gives back the box; its height is set.
 function UI.BuildTestBox(parent)
   local box = UI.CreateBox(parent, L("box_test"))
   local row = UI.CreateButtonRow(box, {
@@ -22,7 +19,7 @@ function UI.BuildTestBox(parent)
     { L("test_received"), 66, LA.TestReceived, L("tip_test_received") },
     { L("test_achievement"), 84, LA.TestAchievement, L("tip_test_achievement") },
   }, LAYOUT.ROW_H, 4)
-  row:SetPoint("TOPLEFT", box, "TOPLEFT", LAYOUT.BOX_INDENT, -(LAYOUT.BOX_HEADER + 6))   -- a little air under the title
+  row:SetPoint("TOPLEFT", box, "TOPLEFT", LAYOUT.BOX_INDENT, -(LAYOUT.BOX_HEADER + 6))
 
   local duration = UI.FlatChip(box, "", DURATION_W, LAYOUT.ROW_H, "ghost", L("tip_duration"))
   duration:SetPoint("LEFT", row, "RIGHT", 8, 0)

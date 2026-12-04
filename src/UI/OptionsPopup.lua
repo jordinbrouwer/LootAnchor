@@ -1,4 +1,3 @@
--- The small box next to the active box: which way the windows stack (Grow up / down) and the X and Y of the box.
 local LA = LootAnchor
 local UI = LA.UI
 local THEME = UI.THEME
@@ -8,12 +7,10 @@ local L = LA.Loc
 local WIDTH = 150
 local popup
 
--- The colour of the active box.
 local function BoxColor()
   return LA.active and UI.TargetColor(LA.active) or THEME.ACCENT
 end
 
--- A box with a label in front, for a number.
 local function CreateNumberField(o, label, x)
   local text = o:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
   text:SetPoint("TOPLEFT", x, -32)
@@ -84,7 +81,6 @@ local function Build()
   return o
 end
 
--- Puts the numbers of the active box in the X and Y fields (not while you type in one).
 function LA.UpdateFields()
   local h = LA.active and LA.active.handle
   if not (popup and popup:IsShown() and h and h:GetLeft()) then return end
@@ -92,7 +88,6 @@ function LA.UpdateFields()
   if not popup.y:HasFocus() then popup.y:SetText(math.floor(h:GetBottom() + 0.5)) end
 end
 
--- Shows the box next to the active box, or hides it when no box is active.
 function LA.RefreshOptions()
   local t = LA.active
   local h = t and t.handle
@@ -113,7 +108,6 @@ function LA.RefreshOptions()
   LA.UpdateFields()
 end
 
--- Is the mouse over this box (or its list)? (A click there keeps the box active.)
 function UI.OverPopup()
   return popup and ((popup:IsVisible() and popup:IsMouseOver()) or (popup.list:IsVisible() and popup.list:IsMouseOver()))
 end

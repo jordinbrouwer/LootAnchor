@@ -1,16 +1,13 @@
--- Moving the game's windows: the loot rolls (GroupLootContainer) and the "You received" and achievement popups
--- (AlertFrame) hang on an anchor of ours with a saved position; the stack can grow up or down.
 local LA = LootAnchor
 
-LA.W, LA.H = 220, 60   -- the size of a box you drag (and of the anchor)
+LA.W, LA.H = 220, 60
 LA.SNAP = 10
 LA.SNAP_DIST = 14
-LA.unlocked = false     -- true while the boxes are being dragged
+LA.unlocked = false
 local busy = false
 
 local FALLBACK = { n = 5, "BOTTOM", UIParent, "BOTTOM", 0, 128 }
 
--- The windows we move. `get` finds the game's frame; the colour of a box is THEME.TARGET (UI/Base.lua).
 local targets = {
   { key = "roll", label = LA.Loc("target_roll"), labelAt = "TOP",
     growKey = "growDown", get = function() return GroupLootContainer end },
@@ -93,7 +90,7 @@ end
 
 function LA.DefaultsAll()
   local db = LA.db
-  local bar, seconds, version = db.toolbar, db.testDuration, db.DbVersion   -- what is not a position stays
+  local bar, seconds, version = db.toolbar, db.testDuration, db.DbVersion
   wipe(db)
   db.toolbar, db.testDuration, db.DbVersion = bar, seconds, version
   for _, t in ipairs(targets) do RestoreDefault(t) end
@@ -123,8 +120,7 @@ local function Swap(s)
   return (s:gsub("TOP", "BOTTOM"))
 end
 
--- Blizzard stacks upward; grow-down flips TOP/BOTTOM and the offset. Alerts may keep our last SetPoint
--- and add Blizzard's on top: keep Blizzard's point and flip that one.
+-- Alerts may keep our last SetPoint and add Blizzard's on top: keep Blizzard's point and flip that one.
 local function Mirror(frame, want)
   local n, mark = frame:GetNumPoints(), frame.laMirrored
   if n == 0 or n > 2 or (n == 2 and not mark) then return end
@@ -213,8 +209,7 @@ local function InstallHooks()
   end
 end
 
--- Starts at login and again when the screen changes. The game moves its windows on its own,
--- so the placing is repeated a little later too.
+-- The game moves its windows on its own, so the placing is repeated a little later too.
 local function Refresh()
   if not LA.db then return end
   InstallHooks()

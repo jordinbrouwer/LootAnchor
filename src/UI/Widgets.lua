@@ -1,22 +1,17 @@
--- The small flat parts: window frame, header band, close cross, button, row of buttons, dropdown list, field, box.
--- The look is the same as in AutomaticRoleCheck.
 local LA = LootAnchor
 local UI = LA.UI
 local THEME = UI.THEME
 local Fill, AddBorder, SetBorderColor = UI.Fill, UI.AddBorder, UI.SetBorderColor
 
--- UI.AddTooltip(frame, text, title, owner, anchor): text and title are strings or functions that return one.
--- The tooltip hangs on `owner` (default: the frame), at `anchor` (default: under it).
 function UI.AddTooltip(frame, text, title, owner, anchor)
   local function Resolve(value) if type(value) == "function" then return value() end return value end
   frame:HookScript("OnEnter", function(self)
-    if self.clicked then return end   -- a button does not show its tooltip again right after a click
+    if self.clicked then return end
     UI.Tip.Show(owner or self, anchor or "BOTTOM", Resolve(title), Resolve(text))
   end)
   frame:HookScript("OnLeave", function(self) UI.Tip.Hide(owner or self) end)
 end
 
--- A window frame: flat dark, a thin border and the teal line along the top.
 function UI.StyleWindow(frame)
   Fill(frame, unpack(THEME.WINDOW))
   AddBorder(frame, THEME.BORDER)
@@ -27,7 +22,6 @@ function UI.StyleWindow(frame)
   accent:SetColorTexture(unpack(THEME.ACCENT))
 end
 
--- The header band under the teal line (3 pixels from the top of the window).
 function UI.CreateHeaderBand(parent, height)
   local bar = CreateFrame("Frame", nil, parent)
   bar:SetPoint("TOPLEFT", parent, "TOPLEFT", 1, -3)
@@ -37,7 +31,6 @@ function UI.CreateHeaderBand(parent, height)
   return bar
 end
 
--- A drawn cross: muted, bright under the mouse.
 function UI.CreateCloseButton(parent, onClick)
   local close = CreateFrame("Button", nil, parent)
   close:SetSize(24, 22)
@@ -57,12 +50,10 @@ function UI.CreateCloseButton(parent, onClick)
   return close
 end
 
----------------------------------------------------------------- buttons
--- The looks of a button: the colours at rest and under the mouse, and the edge.
 local LOOKS = {
   flat = { rest = THEME.BUTTON, hover = THEME.BUTTON_HOVER, edge = THEME.BORDER },
   primary = { rest = THEME.BUTTON_ON, hover = THEME.BUTTON_ON_HOVER, edge = THEME.ACCENT },
-  ghost = {},   -- no fill and no edge: only the text
+  ghost = {},
 }
 
 local function Press(button)
@@ -77,8 +68,6 @@ local function Release(button)
   button.pressed = nil
 end
 
--- A flat button. style: "flat" (default), "primary" (the main or chosen one) or "ghost" (only text).
--- SetSelected(true) gives the primary look. tip: the tooltip.
 function UI.FlatChip(parent, label, width, height, style, tip)
   local look = LOOKS[style or "flat"]
   local button = CreateFrame("Button", nil, parent)
@@ -123,7 +112,6 @@ function UI.FlatChip(parent, label, width, height, style, tip)
   return button
 end
 
--- A row of separate buttons: items = { { label, width, onClick, tip }, ... }. Gives back the row.
 function UI.CreateButtonRow(parent, items, height, gap)
   local row = CreateFrame("Frame", nil, parent)
   local x = 0
@@ -137,7 +125,6 @@ function UI.CreateButtonRow(parent, items, height, gap)
   return row
 end
 
--- A small arrow pointing down, for something that opens a list.
 function UI.CreateCaret(parent, color)
   local caret = CreateFrame("Frame", nil, parent)
   caret:SetSize(9, 5)
@@ -150,14 +137,11 @@ function UI.CreateCaret(parent, color)
   return caret
 end
 
--- A field: dark with a thin edge (a closed dropdown, a box you type in). frame.edges: its border lines.
 function UI.StyleField(frame)
   Fill(frame, unpack(THEME.FIELD))
   frame.edges = AddBorder(frame, THEME.BORDER)
 end
 
--- The list of a dropdown, under `anchor`: names = the texts, onPick(n) runs when one is chosen.
--- colorFn (optional) gives the colour of the highlight under the mouse.
 function UI.CreateMenu(parent, anchor, names, width, onPick, colorFn)
   local list = CreateFrame("Frame", nil, parent)
   list:SetSize(width, #names * 20 + 4)
@@ -189,8 +173,6 @@ function UI.CreateMenu(parent, anchor, names, width, onPick, colorFn)
   return list
 end
 
----------------------------------------------------------------- boxes
--- A box like the ones in AutomaticRoleCheck: dark, a thin border, the title in the corner.
 function UI.CreateBox(parent, titleText)
   local box = CreateFrame("Frame", nil, parent)
   Fill(box, unpack(THEME.BOX_BG))

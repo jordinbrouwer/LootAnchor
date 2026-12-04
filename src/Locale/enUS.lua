@@ -1,5 +1,3 @@
--- LA.Loc("key") gives the text (or the key itself when it is missing); LA.Loc("key", a, b) fills in the %s parts.
--- Other languages go in `locales`, with only the keys they change.
 LootAnchor = LootAnchor or {}
 
 local enUS = {
