@@ -24,6 +24,8 @@ local function Stack(cards, container, down, firstGap, gap)
       f:ClearAllPoints()
       if prev then
         f:SetPoint(from, prev, to, 0, sign * gap)
+      elseif container:GetNumPoints() == 0 then
+        f:SetPoint(unpack(LA.FALLBACK, 1, LA.FALLBACK.n))
       elseif firstGap then
         f:SetPoint(from, container, to, 0, sign * firstGap)
       else

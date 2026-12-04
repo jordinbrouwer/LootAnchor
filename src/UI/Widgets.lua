@@ -57,6 +57,7 @@ local LOOKS = {
 }
 
 local function Press(button)
+  if button.pressed then return end
   local point, rel, relPoint, x, y = button.text:GetPoint(1)
   button.pressed = { point, rel, relPoint, x, y }
   button.text:SetPoint(point, rel, relPoint, x, y - 1)

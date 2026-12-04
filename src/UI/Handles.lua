@@ -5,7 +5,6 @@ local Fill, AddBorder, SetBorderColor = UI.Fill, UI.AddBorder, UI.SetBorderColor
 local W, H, targets = LA.W, LA.H, LA.targets
 
 local overlay, guideV, guideH
-local topLevel = 10
 
 local function RefreshBoxes()
   for _, t in ipairs(targets) do
@@ -67,7 +66,7 @@ local function PositionHandle(t)
   elseif f and f:GetCenter() then
     h:SetPoint("BOTTOMLEFT", UIParent, "BOTTOMLEFT", f:GetCenter() - W / 2, f:GetBottom())
   else
-    h:SetPoint("CENTER")
+    h:SetPoint(unpack(LA.FALLBACK, 1, LA.FALLBACK.n))
   end
   if LA.active == t then LA.RefreshOptions() end
 end
@@ -168,8 +167,9 @@ function UI.MakeHandle(t)
   BuildPad(t, h, c)
 
   local function Raise()
-    topLevel = topLevel + 1
-    h:SetFrameLevel(topLevel)
+    for _, o in ipairs(targets) do
+      if o.handle then o.handle:SetFrameLevel(o == t and 20 or 10) end
+    end
   end
   h:SetScript("OnEnter", function()
     t.hover = true

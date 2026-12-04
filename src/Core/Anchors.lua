@@ -7,6 +7,7 @@ LA.unlocked = false
 local busy = false
 
 local FALLBACK = { n = 5, "BOTTOM", UIParent, "BOTTOM", 0, 128 }
+LA.FALLBACK = FALLBACK
 
 local targets = {
   { key = "roll", label = LA.Loc("target_roll"), labelAt = "TOP",
@@ -38,6 +39,10 @@ end
 function LA.Place(t)
   local f, pos = t.get(), LA.db and LA.db[t.key]
   if not (f and pos) then return end
+  local sw, sh = UIParent:GetWidth(), UIParent:GetHeight()
+  if sw > LA.W and sh > LA.H then
+    pos.x, pos.y = math.max(0, math.min(sw - LA.W, pos.x)), math.max(0, math.min(sh - LA.H, pos.y))
+  end
   Capture(t)
   local anchor = t.anchor
   if not anchor then
@@ -70,6 +75,9 @@ local function RestoreDefault(t)
   f:ClearAllPoints()
   if t.blizz and #t.blizz > 0 then
     for _, a in ipairs(t.blizz) do f:SetPoint(unpack(a, 1, a.n)) end
+  elseif f.layoutParent then
+    -- Blizzard never placed it this session; back in its managed container the next layout pass does.
+    f:SetParent(f.layoutParent)
   else
     f:SetPoint(unpack(FALLBACK, 1, FALLBACK.n))
   end
@@ -121,7 +129,7 @@ local function Swap(s)
 end
 
 -- Alerts may keep our last SetPoint and add Blizzard's on top: keep Blizzard's point and flip that one.
-local function Mirror(frame, want)
+local function Mirror(frame, want, from, to)
   local n, mark = frame:GetNumPoints(), frame.laMirrored
   if n == 0 or n > 2 or (n == 2 and not mark) then return end
 
@@ -139,25 +147,32 @@ local function Mirror(frame, want)
       return
     end
     p, rel, rp, x, y = Swap(mark[1]), mark[2], Swap(mark[3]), mark[4], -mark[5]
-  elseif want then
-    p, rp, y = Swap(p), Swap(rp), -y
-    frame.laMirrored = { p, rel, rp, x, y }
-  elseif n == 1 then
-    return
+  else
+    local skip = from and rel == from
+    if skip then rel = to end
+    if want then
+      p, rp, y = Swap(p), Swap(rp), -y
+      frame.laMirrored = { p, rel, rp, x, y }
+    elseif n == 1 and not skip then
+      return
+    end
   end
   frame:ClearAllPoints()
   frame:SetPoint(p, rel, rp, x, y)
 end
 
+local rollBase
+
 local function MirrorStacks()
   local db = LA.db
+  local from = (targets[1].moved or targets[2].moved) and rollBase and GroupLootContainer
   if GroupLootContainer and GroupLootContainer.rollFrames then
     for _, frame in pairs(GroupLootContainer.rollFrames) do Mirror(frame, db.growDown) end
   end
   for _, sub in ipairs(AlertFrame and AlertFrame.alertFrameSubSystems or {}) do
     local pool = sub.alertFramePool
     if pool and pool.EnumerateActive then
-      for frame in pool:EnumerateActive() do Mirror(frame, db.growDownAlert) end
+      for frame in pool:EnumerateActive() do Mirror(frame, db.growDownAlert, from, rollBase) end
     end
   end
 end
@@ -174,12 +189,17 @@ function LA.Apply()
 end
 
 function LA.SetGrowDown(t, value)
+  local h = t.handle
+  if not LA.db[t.key] and h and h:GetLeft() then
+    LA.db[t.key] = { x = h:GetLeft(), y = h:GetBottom() }
+  end
   LA.db[t.growKey] = value and true or nil
   RelayoutBlizzard()
   LA.Apply()
+  LA.Place(t)
 end
 
-local layoutHooked, alertHooked = false, false
+local layoutHooked, alertHooked, rollChainHooked = false, false, false
 
 local function InstallHooks()
   for _, t in ipairs(targets) do
@@ -206,6 +226,15 @@ local function InstallHooks()
   if not alertHooked and AlertFrame and type(AlertFrame.UpdateAnchors) == "function" then
     alertHooked = true
     hooksecurefunc(AlertFrame, "UpdateAnchors", LA.Apply)
+  end
+  -- Blizzard chains alerts onto the roll container; remember what they would sit on without it.
+  if not rollChainHooked and AlertFrame and GroupLootContainer then
+    for _, sub in ipairs(AlertFrame.alertFrameSubSystems or {}) do
+      if sub.anchorFrame == GroupLootContainer and type(sub.AdjustAnchors) == "function" then
+        rollChainHooked = true
+        hooksecurefunc(sub, "AdjustAnchors", function(_, rel) rollBase = rel end)
+      end
+    end
   end
 end
 
