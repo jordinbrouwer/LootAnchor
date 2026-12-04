@@ -1,7 +1,12 @@
 # Changelog
 Written by the release pipeline from the commits; see `CONTRIBUTING.md`.
 
-## [Unreleased](https://github.com/jordinbrouwer/LootAnchor/compare/1.3.2...main)
+## [Unreleased](https://github.com/jordinbrouwer/LootAnchor/compare/1.3.3...main)
+
+## [1.3.3 (2026-12-04)](https://github.com/jordinbrouwer/LootAnchor/releases/tag/1.3.3)
+
+### Fixed
+- Loot and achievement windows stay where you put them, also with grow down, after a UI scale change and while a roll is on screen. ([5186435](https://github.com/jordinbrouwer/LootAnchor/commit/51864359422d0bf73f66d09902f839f9e825303c))
 
 ## [1.3.2 (2026-11-27)](https://github.com/jordinbrouwer/LootAnchor/releases/tag/1.3.2)
 
