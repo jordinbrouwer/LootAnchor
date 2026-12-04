@@ -38,7 +38,6 @@ UI.LAYOUT = {
   BOX_INDENT = 8,
   BOX_HEADER = 18,
   BOX_BOTTOM = 8,
-  BOX_GAP = 4,
   FOOTER = 24,
 }
 

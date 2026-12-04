@@ -27,15 +27,15 @@ src/
   Locale/enUS.lua       all texts: LootAnchor.Loc("key") (a missing key shows the key itself)
   Core/
     Core.lua            the shared LootAnchor table, picture paths (LootAnchor.Media) and LootAnchor.On("EVENT", fn) for game events
-    Options.lua         the saved settings (LootAnchorDB), DB_VERSION and Migrate
+    Options.lua         the saved settings (LootAnchorDB, read with LootAnchor.GetOptions()), DB_VERSION and Migrate
     Anchors.lua         moving the game's windows: anchors, hooks, grow up / down, back to Blizzard's place
     Test.lua            the stand-in windows of the Test tab
     Command.lua         /la and /lootanchor
   Media/                our own .tga pictures (Logo.tga)
   UI/                   every file takes its parts from the UI table
     Base.lua            the UI table, colours (THEME), sizes (LAYOUT) and one-pixel borders
-    Tooltip.lua         our own tooltip (UI.Tip, UI.AddTooltip in Widgets.lua)
     Widgets.lua         window frame, header band, close cross, buttons, dropdown list, field, box
+    Tooltip.lua         our own tooltip (UI.Tip, UI.AddTooltip)
     Handles.lua         the boxes you drag, snapping, the arrow keys, the dark layer over the screen
     OptionsPopup.lua    the small box next to the selected box: grow up / down, X and Y
     EditBox.lua         the "Move the boxes" box (Reset, Defaults)

@@ -7,6 +7,8 @@ LA.Media = {
   Logo = MEDIA_DIR .. "Logo",
 }
 
+LA.GetOptions = function() return LootAnchorDB end
+
 local handlers = {}
 local eventFrame = CreateFrame("Frame")
 eventFrame:SetScript("OnEvent", function(_, event, ...)

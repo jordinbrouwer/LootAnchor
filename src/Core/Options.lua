@@ -8,9 +8,10 @@ local function Migrate(db)
   db.DbVersion = DB_VERSION
 end
 
-LA.On("PLAYER_LOGIN", function()
+LA.On("ADDON_LOADED", function(addonName)
+  if addonName ~= LA.AddonName then return end
   LootAnchorDB = LootAnchorDB or {}
-  LA.db = LootAnchorDB
+  LA.db = LootAnchorDB -- alias of LA.GetOptions(), kept for existing callers
   Migrate(LA.db)
   if LA.BuildSettingsPage then LA.BuildSettingsPage() end
 end)

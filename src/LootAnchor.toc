@@ -17,8 +17,8 @@ Core/Options.lua
 Core/Anchors.lua
 Core/Test.lua
 UI/Base.lua
-UI/Tooltip.lua
 UI/Widgets.lua
+UI/Tooltip.lua
 UI/Handles.lua
 UI/OptionsPopup.lua
 UI/EditBox.lua

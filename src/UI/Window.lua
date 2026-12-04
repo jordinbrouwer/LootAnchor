@@ -152,6 +152,7 @@ function LA.SetMode(mode)
 end
 
 function LA.ToggleOptions()
+  if not LA.GetOptions() then return end
   if not panel then Build() end
   if LA.open then
     LA.SetMode("test")

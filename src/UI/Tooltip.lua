@@ -69,8 +69,13 @@ do
       frame.owner = nil
     end
   end
+end
 
-  function Tip.IsOwned(owner)
-    return frame:IsShown() and frame.owner == owner
-  end
+function UI.AddTooltip(frame, text, title, owner, anchor)
+  local function Resolve(value) if type(value) == "function" then return value() end return value end
+  frame:HookScript("OnEnter", function(self)
+    if self.clicked then return end
+    UI.Tip.Show(owner or self, anchor or "BOTTOM", Resolve(title), Resolve(text))
+  end)
+  frame:HookScript("OnLeave", function(self) UI.Tip.Hide(owner or self) end)
 end
