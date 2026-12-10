@@ -1,7 +1,12 @@
 # Changelog
 Written by the release pipeline from the commits; see `CONTRIBUTING.md`.
 
-## [Unreleased](https://github.com/jordinbrouwer/LootAnchor/compare/1.3.3...main)
+## [Unreleased](https://github.com/jordinbrouwer/LootAnchor/compare/1.3.4...main)
+
+## [1.3.4 (2026-12-10)](https://github.com/jordinbrouwer/LootAnchor/releases/tag/1.3.4)
+
+### Fixed
+- No more anchor error when a new alert pops up while alerts grow down. ([0cbf561](https://github.com/jordinbrouwer/LootAnchor/commit/0cbf5615a19a8d89e2af7f529f38e8a47dc720d4))
 
 ## [1.3.3 (2026-12-04)](https://github.com/jordinbrouwer/LootAnchor/releases/tag/1.3.3)
 
