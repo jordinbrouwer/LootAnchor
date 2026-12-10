@@ -227,6 +227,20 @@ local function InstallHooks()
     alertHooked = true
     hooksecurefunc(AlertFrame, "UpdateAnchors", LA.Apply)
   end
+  for _, sub in ipairs(AlertFrame and AlertFrame.alertFrameSubSystems or {}) do
+    local pool = sub.alertFramePool
+    if pool and not pool.laHooked and type(pool.Acquire) == "function" then
+      pool.laHooked = true
+      hooksecurefunc(pool, "Acquire", function(self)
+        for frame in self:EnumerateActive() do
+          if frame.laMirrored then
+            frame.laMirrored = nil
+            frame:ClearAllPoints()
+          end
+        end
+      end)
+    end
+  end
   -- Blizzard chains alerts onto the roll container; remember what they would sit on without it.
   if not rollChainHooked and AlertFrame and GroupLootContainer then
     for _, sub in ipairs(AlertFrame.alertFrameSubSystems or {}) do
