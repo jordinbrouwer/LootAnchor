@@ -5,7 +5,7 @@ local THEME = UI.THEME
 local Tip = {}
 UI.Tip = Tip
 do
-  local MAX_W, PAD = 260, 10
+  local MAX_W, PAD, PAD_TOP = 260, 10, 8
   local frame = CreateFrame("Frame", "LootAnchorTip", UIParent)
   frame:SetFrameStrata("TOOLTIP")
   frame:SetClampedToScreen(true)
@@ -13,7 +13,7 @@ do
   UI.Fill(frame, unpack(THEME.TIP_BG))
   UI.AddBorder(frame, THEME.ACCENT)
   local title = frame:CreateFontString(nil, "OVERLAY", "GameFontNormal")
-  title:SetPoint("TOPLEFT", frame, "TOPLEFT", PAD, -PAD)
+  title:SetPoint("TOPLEFT", frame, "TOPLEFT", PAD, -PAD_TOP)
   title:SetJustifyH("LEFT")
   title:SetTextColor(unpack(THEME.ACCENT))
   local body = frame:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
@@ -28,7 +28,7 @@ do
     local hasTitle = titleText ~= nil and titleText ~= ""
     local hasBody = bodyText ~= ""
     frame.owner = owner
-    local width, height = 0, PAD * 2
+    local width, height = 0, PAD_TOP + PAD
     title:SetShown(hasTitle)
     if hasTitle then
       title:SetWidth(0)
@@ -48,7 +48,7 @@ do
       if hasTitle then
         body:SetPoint("TOPLEFT", title, "BOTTOMLEFT", 0, -4)
       else
-        body:SetPoint("TOPLEFT", frame, "TOPLEFT", PAD, -PAD)
+        body:SetPoint("TOPLEFT", frame, "TOPLEFT", PAD, -PAD_TOP)
       end
     end
     frame:SetSize(math.ceil(width) + PAD * 2, math.ceil(height))
