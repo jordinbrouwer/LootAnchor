@@ -1,7 +1,12 @@
 # Changelog
 Written by the release pipeline from the commits; see `CONTRIBUTING.md`.
 
-## [Unreleased](https://github.com/jordinbrouwer/LootAnchor/compare/1.3.5...main)
+## [Unreleased](https://github.com/jordinbrouwer/LootAnchor/compare/1.3.6...main)
+
+## [1.3.6 (2026-12-29)](https://github.com/jordinbrouwer/LootAnchor/releases/tag/1.3.6)
+
+### Fixed
+- Give the text in tooltips the same room above and below. ([c08b804](https://github.com/jordinbrouwer/LootAnchor/commit/c08b804faeb791cf451dba985f2a988317123e2b))
 
 ## [1.3.5 (2026-12-29)](https://github.com/jordinbrouwer/LootAnchor/releases/tag/1.3.5)
 
