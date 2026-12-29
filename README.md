@@ -10,6 +10,8 @@ Move the default loot roll windows and the "You received" and achievement popups
 
 ### The LootAnchor window
 
+<p><img src="docs/images/1-overview.png" alt="The LootAnchor window next to the Loot Rolls and You Received &amp; Achievements boxes; the selected box has arrows around it and a small box with Grow up, X and Y" width="640"></p>
+
 - `/la` or `/lootanchor`: open the LootAnchor window. Click **Save & exit**, the cross in the top right corner, or type `/la` again to close it and keep your positions. They are kept after `/reload`.
 - Drag the window by its header; its position is remembered.
 - **Edit** and **Test** switch between moving the boxes and trying them out.
@@ -18,15 +20,17 @@ Move the default loot roll windows and the "You received" and achievement popups
 
 ### Positioning
 
-<img src="docs/images/1-positioning.png" alt="Positioning: drag the Loot Rolls and You Received & Achievements boxes, or use the arrows, Grow up / Grow down and X / Y." width="320">
+<p><img src="docs/images/2-move.gif" alt="Dragging the Loot Rolls box to the top left, and the other box right under it, where it snaps" width="640"></p>
 
 - On the **Edit** tab, drag the **Loot Rolls** and **You Received & Achievements** boxes where you want them. Boxes snap to the screen edges, the screen centre and each other, otherwise to a 10 pixel grid.
 - Click a box to select it. Arrow buttons around it, and the arrow keys, move it. Hold a button to keep moving.
 - The small box next to the selected box has **Grow up** / **Grow down** (which way the windows stack) and its **X** / **Y** position. Loot rolls and "You received" popups each have their own grow direction.
 
+<p><img src="docs/images/3-adjust.gif" alt="Moving the selected box pixel by pixel with an arrow, and choosing Grow down" width="640"></p>
+
 ### Testing
 
-<img src="docs/images/2-testing.png" alt="Testing: the test windows next to the Try them out box with the Roll, Received and Achievement buttons." width="320">
+<p><img src="docs/images/4-test.gif" alt="Clicking Roll twice, Received and Achievement on the Test tab: the test windows show up where the boxes were" width="640"></p>
 
 - On the **Test** tab, **Roll**, **Received** and **Achievement** show a stand-in window so you can see where it lands and which way it grows. Click again for more.
 - How long they stay: 5 seconds, 10 seconds, 20 seconds or until clicked.
