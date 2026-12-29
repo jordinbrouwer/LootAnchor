@@ -1,7 +1,12 @@
 # Changelog
 Written by the release pipeline from the commits; see `CONTRIBUTING.md`.
 
-## [Unreleased](https://github.com/jordinbrouwer/LootAnchor/compare/1.3.4...main)
+## [Unreleased](https://github.com/jordinbrouwer/LootAnchor/compare/1.3.5...main)
+
+## [1.3.5 (2026-12-29)](https://github.com/jordinbrouwer/LootAnchor/releases/tag/1.3.5)
+
+### Fixed
+- Make the logo sharper in the addon list and the window. ([06fb78d](https://github.com/jordinbrouwer/LootAnchor/commit/06fb78df78ae03e974e1ff9ed7bbda0821a3ceab))
 
 ## [1.3.4 (2026-12-10)](https://github.com/jordinbrouwer/LootAnchor/releases/tag/1.3.4)
 
